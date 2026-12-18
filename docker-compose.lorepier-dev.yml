@@ -1,0 +1,79 @@
+name: lorepier_dev
+
+services:
+  frontend:
+    container_name: !reset null
+    image: lorepier-ui:dev
+    pull_policy: never
+    build:
+      network: ${LOREPIER_BUILD_NETWORK:-default}
+    environment:
+      APP_HOST: app
+      APP_PORT: "8080"
+      APP_SCHEME: http
+    ports: !override
+      - "${LOREPIER_BIND_IP:-127.0.0.1}:${FRONTEND_PORT:-4680}:80"
+      - "127.0.0.1:${FRONTEND_PORT:-4680}:80"
+      - "${LOREPIER_DEV_MCP_BIND_IP:-127.0.0.1}:${LOREPIER_DEV_MCP_PORT:-4682}:4682"
+    volumes:
+      - ./frontend/nginx-lorepier-dev-mcp.conf:/etc/nginx/conf.d/10-lorepier-dev-mcp.conf:ro
+
+  app:
+    container_name: !reset null
+    image: lorepier-app:dev
+    pull_policy: never
+    build:
+      target: dev-runtime
+      network: ${LOREPIER_BUILD_NETWORK:-default}
+    environment:
+      DB_DRIVER: postgres
+      DB_HOST: postgres
+      DB_PORT: "5432"
+      REDIS_ADDR: redis:6379
+      DOCREADER_ADDR: docreader:50051
+      NEO4J_ENABLE: "true"
+      NEO4J_URI: bolt://neo4j:7687
+      STORAGE_TYPE: local
+      LOCAL_STORAGE_BASE_DIR: /data/files
+      LOREPIER_SANDBOX_DOCKER_ENABLED: "false"
+      LOREPIER_TENANT_ENABLE_CROSS_TENANT_ACCESS: "false"
+    ports: !override
+      - "${LOREPIER_BIND_IP:-127.0.0.1}:${APP_PORT:-4681}:8080"
+    depends_on:
+      neo4j:
+        condition: service_healthy
+
+  docreader:
+    container_name: !reset null
+    image: lorepier-docreader:dev
+    pull_policy: never
+    build:
+      network: ${LOREPIER_BUILD_NETWORK:-default}
+
+  postgres:
+    container_name: !reset null
+
+  redis:
+    container_name: !reset null
+    volumes:
+      - redis-data:/data
+
+  neo4j:
+    container_name: !reset null
+    ports: !reset []
+    environment:
+      NEO4J_server_memory_heap_initial__size: 512m
+      NEO4J_server_memory_heap_max__size: 1G
+      NEO4J_server_memory_pagecache_size: 512m
+    mem_limit: 2g
+    healthcheck:
+      test:
+        - CMD-SHELL
+        - 'cypher-shell -a bolt://localhost:7687 -u "$${NEO4J_AUTH%%/*}" -p "$${NEO4J_AUTH#*/}" "RETURN 1" >/dev/null 2>&1'
+      interval: 15s
+      timeout: 10s
+      retries: 12
+      start_period: 60s
+
+volumes:
+  redis-data:

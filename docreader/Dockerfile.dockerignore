@@ -1,0 +1,8 @@
+**
+!docreader/
+!docreader/**
+docreader/**/__pycache__/
+docreader/**/.venv/
+docreader/**/.env*
+!LICENSE
+!NOTICE

@@ -1,0 +1,10 @@
+LorePier Community Edition
+
+This distribution contains original contributions from the LorePier maintainers
+and modified code from Tencent WeKnora. See LICENSE for the original copyright
+and permission notices and THIRD_PARTY_NOTICES.md for component-specific terms.
+The upstream release retained for source attribution is Tencent WeKnora v0.8.3:
+https://github.com/Tencent/WeKnora/tree/3e22822c1d2397be730c458c7539d0eb8c113a24
+
+LorePier maintains its own application and deployment identifiers. The DocReader
+gRPC service and wire fields retain source protocol compatibility.

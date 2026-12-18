@@ -1,0 +1,26 @@
+apiVersion: v2
+name: lorepier
+description: |
+  LorePier - AI-powered Knowledge RAG Platform for building intelligent knowledge bases
+  with document parsing, vector search, and LLM integration.
+type: application
+version: 0.1.0
+appVersion: "v0.1.0-beta.1"
+kubeVersion: ">=1.25.0-0"
+home: https://github.com/085410/LorePier
+icon: https://raw.githubusercontent.com/085410/LorePier/main/docs/assets/logo/lorepier-app.png
+sources:
+  - https://github.com/085410/LorePier
+keywords:
+  - ai
+  - rag
+  - knowledge-base
+  - llm
+  - document-parsing
+  - vector-search
+  - chatbot
+maintainers:
+  - name: LorePier Community
+    url: https://github.com/085410/LorePier
+annotations:
+  artifacthub.io/license: MIT

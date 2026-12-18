@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 260" fill="none">
+  <defs>
+    <path id="ridge" d="M-170 116C12 37 82 34 217 97S415 194 565 119 742 17 867 81s174 94 359 6 191-71 260-38"/>
+    <linearGradient id="line"><stop stop-color="#419adb"/><stop offset=".45" stop-color="#71c5ef"/><stop offset="1" stop-color="#287dcc"/></linearGradient>
+  </defs>
+  <g stroke="url(#line)" stroke-width="1.15">
+    <use href="#ridge" transform="translate(0 -5)"/>
+    <use href="#ridge" transform="translate(-3 1)"/>
+    <use href="#ridge" transform="translate(-7 8)"/>
+    <use href="#ridge" transform="translate(-12 15)"/>
+    <use href="#ridge" transform="translate(-17 23)"/>
+    <use href="#ridge" transform="translate(-23 31)"/>
+    <use href="#ridge" transform="translate(-30 40)"/>
+    <use href="#ridge" transform="translate(-38 50)"/>
+    <use href="#ridge" transform="translate(-46 61)"/>
+    <use href="#ridge" transform="translate(-55 73)"/>
+    <use href="#ridge" transform="translate(-65 86)"/>
+    <use href="#ridge" transform="translate(-76 100)"/>
+    <use href="#ridge" transform="translate(-88 115)"/>
+    <use href="#ridge" transform="translate(-101 131)"/>
+    <use href="#ridge" transform="translate(-115 148)"/>
+    <use href="#ridge" transform="translate(-130 167)"/>
+  </g>
+</svg>

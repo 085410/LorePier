@@ -1,0 +1,31 @@
+name: lorepier-parser
+
+services:
+  docreader:
+    build:
+      context: .
+      dockerfile: docreader/Dockerfile
+    image: lorepier-docreader:dev
+    environment:
+      GRPC_AUTH_TOKEN: ${GRPC_AUTH_TOKEN:?Set a dedicated local parser token}
+    networks:
+      - parser
+    healthcheck:
+      test:
+        - CMD
+        - /app/.venv/bin/python
+        - -c
+        - >-
+          import grpc;
+          from grpc_health.v1 import health_pb2, health_pb2_grpc;
+          channel = grpc.insecure_channel("127.0.0.1:50051");
+          status = health_pb2_grpc.HealthStub(channel).Check(health_pb2.HealthCheckRequest(), timeout=3);
+          raise SystemExit(status.status != health_pb2.HealthCheckResponse.SERVING)
+      interval: 10s
+      timeout: 5s
+      retries: 3
+      start_period: 20s
+
+networks:
+  parser:
+    internal: true

@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 460 240" fill="none">
+  <defs>
+    <linearGradient id="plate" x1="0" y1="0" x2="90%" y2="100%" gradientUnits="objectBoundingBox">
+      <stop stop-color="#9eefff" stop-opacity=".68"/><stop offset=".55" stop-color="#43bdf8" stop-opacity=".23"/><stop offset="1" stop-color="#1c7bef" stop-opacity=".42"/>
+    </linearGradient>
+    <g id="layer">
+      <path d="m96 88 125-61 141 63-125 65Z" fill="url(#plate)" stroke="#69c8ff" stroke-width="1.6"/>
+      <path d="m96 88 1 5 140 67 125-65v-5l-125 65Z" fill="#489fee" fill-opacity=".5" stroke="#65c7fa"/>
+      <path d="m127 73 140 66m-108-81 140 65m-109-80 141 64M132 105l125-62m-90 79 125-63m-90 80 125-65" stroke="#a6eaff" stroke-opacity=".68"/>
+    </g>
+    <g id="node"><circle r="4" fill="#ecffff" stroke="#85ebff"/><circle r="8" stroke="#77dcff" stroke-opacity=".6"/></g>
+  </defs>
+  <g stroke="#66c2ff" stroke-width="1" opacity=".54">
+    <path d="m6 155 79-37m-48 81 115-55m178-99 93-40m-71 98 90-42m-135 121 123-58M71 56l64 30m178 60 105 49" stroke-dasharray="5 5"/>
+    <path d="M42 154h37m-18-18v37m325-118h16m-8-8v16m-23 126h24m-12-12v24"/>
+  </g>
+  <use href="#layer" y="69" opacity=".49"/><use href="#layer" y="37" opacity=".81"/>
+  <g stroke="#62ceff" stroke-dasharray="3 4"><path d="M96 89v69m125-130v68m16 59v69m125-134v69"/></g>
+  <use href="#layer"/>
+  <path d="m127 73 70 33 62-30 36 16 31-16" stroke="#d5fcff" stroke-width="2.4"/>
+  <use href="#node" x="127" y="73"/><use href="#node" x="197" y="106"/><use href="#node" x="259" y="76"/><use href="#node" x="326" y="76"/>
+</svg>

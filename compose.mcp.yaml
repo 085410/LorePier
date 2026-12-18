@@ -1,0 +1,12 @@
+services:
+  app:
+    networks:
+      lorepier-network:
+      lore-mcp:
+        aliases:
+          - lorepier-mcp
+
+networks:
+  lore-mcp:
+    name: ${LORE_MCP_NETWORK:-lore-mcp}
+    external: true
